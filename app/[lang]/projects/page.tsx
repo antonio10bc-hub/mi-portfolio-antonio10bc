@@ -28,29 +28,18 @@ export default async function ProjectsPage({ params }: { params: Promise<{ lang:
     itemListElement: PROJECTS.map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      // Un juego de mesa (con su web) es un Game, no un VideoGame de navegador.
-      item:
-        project.kind === "board"
-          ? {
-              "@type": "Game",
-              name: project.name,
-              url: project.href,
-              description: lang === "es" ? project.taglineEs : project.tagline,
-              image: `${SITE_URL}${project.screenshot}`,
-              author: { "@type": "Person", name: PERSON.name, url: SITE_URL },
-            }
-          : {
-              "@type": "VideoGame",
-              name: project.name,
-              url: project.href,
-              description: lang === "es" ? project.taglineEs : project.tagline,
-              image: `${SITE_URL}${project.screenshot}`,
-              gamePlatform: "Web browser",
-              applicationCategory: "Game",
-              operatingSystem: "Any",
-              author: { "@type": "Person", name: PERSON.name, url: SITE_URL },
-              offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
-            },
+      item: {
+        "@type": "VideoGame",
+        name: project.name,
+        url: project.href,
+        description: lang === "es" ? project.taglineEs : project.tagline,
+        image: `${SITE_URL}${project.screenshot}`,
+        gamePlatform: "Web browser",
+        applicationCategory: "Game",
+        operatingSystem: "Any",
+        author: { "@type": "Person", name: PERSON.name, url: SITE_URL },
+        offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+      },
     })),
   };
   return (

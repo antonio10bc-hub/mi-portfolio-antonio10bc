@@ -18,12 +18,6 @@ export type Project = {
   video?: string;
   /** Hex. Color dominante de la captura: se pinta detrás mientras la imagen carga. */
   tint: string;
-  /**
-   * Lo que es, si no es un juego de navegador: cambia la etiqueta de la ficha, el
-   * verbo del enlace ("visitar" en vez de "jugar") y el tipo en los datos para
-   * buscadores. Sin él, es un juego de navegador.
-   */
-  kind?: "board";
 };
 
 /**
@@ -49,7 +43,8 @@ export const PROJECTS: Project[] = [
     tagline: "A real-time strategy battle in pixel art: recruit from your barracks, take gold villages, fortified towns and horse archer camps, lead a hero with up to 50 troops and destroy the rival fortress across the river. Six civilisations, eleven maps.",
     taglineEs: "Una batalla de estrategia en tiempo real en pixel art: recluta en tu cuartel, conquista pueblos con oro, pueblos fortificados y campamentos de jinetes arqueros, guía a un héroe con hasta 50 tropas y destruye la fortaleza rival al otro lado del río. Seis civilizaciones y once mapas.",
     screenshot: "/images/projects/imperium.webp",
-    tint: "#5E8E45",
+    video: "/videos/projects/imperium",
+    tint: "#6FA04E",
   },
   {
     name: "Call of Farm Duty",
@@ -80,12 +75,12 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Chaotic Golf",
-    href: "https://chaothicgolf.vercel.app/",
-    tagline: "The site of the board game: golf played with cards, where balls collide, portals reshape the course and orange cards strike on anyone's turn. With the full rules and the card gallery.",
-    taglineEs: "La web del juego de mesa: golf con cartas, donde las pelotas chocan, los portales cambian el campo y las cartas naranjas se juegan en el turno de cualquiera. Con las reglas completas y la galería de cartas.",
-    screenshot: "/images/projects/chaotic-golf-web.webp",
-    tint: "#F8F7F4",
-    kind: "board",
+    href: "https://chaoticgolfweb.vercel.app/",
+    tagline: "The card game on a digital table: golf played with cards, bunkers, portals and CHECK, against bots or with friends on one phone, plus a daily challenge and a level creator.",
+    taglineEs: "El juego de cartas en una mesa digital: golf con cartas, búnkeres, portales y JAQUE, contra bots o con amigos en el mismo móvil, con reto diario y creador de niveles.",
+    screenshot: "/images/projects/chaotic-golf.webp",
+    video: "/videos/projects/chaotic-golf",
+    tint: "#3E6B45",
   },
   {
     name: "ASCII Forest",
