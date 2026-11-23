@@ -69,6 +69,25 @@ export function Cross({ className = "", style }: { className?: string; style?: C
   );
 }
 
+/**
+ * Estrella a mano, maciza y de puntas un poco desiguales, para el proyecto estrella.
+ * Las puntas y los valles tiemblan con la semilla, como dibujada sin regla.
+ */
+export function InkStar({ seed = "star", className = "" }: { seed?: string; className?: string }) {
+  const r = noise(seed, 12);
+  const points: Pt[] = Array.from({ length: 10 }, (_, k) => {
+    const a = -Math.PI / 2 + (k * Math.PI) / 5 + r[k] * 0.06;
+    const rad = k % 2 === 0 ? 46 + r[k] * 4 : 21 + r[k] * 3;
+    return [50 + Math.cos(a) * rad, 52 + Math.sin(a) * rad];
+  });
+  const d = `M${points.map(([x, y]) => `${f(x)} ${f(y)}`).join("L")}Z`;
+  return (
+    <svg aria-hidden viewBox="0 0 100 100" className={`block overflow-visible ${className}`}>
+      <path d={d} fill="currentColor" stroke="currentColor" strokeWidth={6} strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** Mancha de tinta: un círculo deforme y macizo, para números y sellos. */
 export function InkBlob({ seed, className = "", children }: { seed: string; className?: string; children?: React.ReactNode }) {
   const r = noise(seed, 20);

@@ -41,7 +41,7 @@ export default function ProjectCard({
         <InkBlob seed={`blob-${project.name}`} className="h-10 w-10 text-ink md:h-11 md:w-11">
           <span className="text-sm font-extrabold text-paper md:text-base">{number}</span>
         </InkBlob>
-        <span className="note">{t.game}</span>
+        <span className="note">{project.kind === "board" ? t.boardGame : t.game}</span>
       </div>
 
       {/* La ventana del juego ocupa el 75% del ancho de la ficha (pedido: un 25% más pequeña). */}
@@ -71,7 +71,7 @@ export default function ProjectCard({
       <span className="mt-5 flex items-center gap-2">
         <span className="relative">
           <ScribbleCircle seed={`play-${project.name}`} width={2.4} hover />
-          <span className="hand-display block text-[1.75rem] md:text-[2rem]">{t.play}</span>
+          <span className="hand-display block text-[1.75rem] md:text-[2rem]">{project.kind === "board" ? t.visit : t.play}</span>
         </span>
         <InkArrow
           seed={`play-${project.name}-arrow`}
