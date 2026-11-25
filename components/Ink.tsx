@@ -88,6 +88,27 @@ export function InkStar({ seed = "star", className = "" }: { seed?: string; clas
   );
 }
 
+/**
+ * Un dispositivo a mano (portátil o móvil) con su marca en la esquina: un tick si
+ * el juego funciona en él, una X si no. Para la fila de arriba de cada ficha.
+ */
+export function DeviceMark({ device, ok, className = "" }: { device: "laptop" | "phone"; ok: boolean; className?: string }) {
+  const body =
+    device === "laptop"
+      ? // pantalla y base, un poco torcidas
+        "M7.5 7.2 32.6 6.6 33.2 23.4 7.1 23.9Z M3 27.6 37.4 27.1 35.2 30.6 5.4 31Z"
+      : "M14.4 3.2 26.2 3.6 26.6 31.4 14 31.2Z M18.6 27.6 22 27.5";
+  const mark = ok ? "M27.5 33.5 31.6 37.6 39.8 27.4" : "M28.4 28.6 38.6 37.8M38.4 28.2 28.8 38";
+  return (
+    <svg aria-hidden viewBox="0 0 44 42" className={`block overflow-visible ${className}`}>
+      <path d={body} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+      {/* La marca lleva un borde de papel debajo para leerse sobre el dibujo. */}
+      <path d={mark} fill="none" strokeWidth={7.5} strokeLinecap="round" strokeLinejoin="round" className="stroke-paper" />
+      <path d={mark} fill="none" stroke="currentColor" strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** Mancha de tinta: un círculo deforme y macizo, para números y sellos. */
 export function InkBlob({ seed, className = "", children }: { seed: string; className?: string; children?: React.ReactNode }) {
   const r = noise(seed, 20);

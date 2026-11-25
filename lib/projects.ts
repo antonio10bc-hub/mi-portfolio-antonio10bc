@@ -16,6 +16,8 @@ export type Project = {
    * Se graba jugando en local, igual que las capturas.
    */
   video?: string;
+  /** Se puede jugar en el móvil (en el ordenador se juegan todos). Sale en la ficha con un tick o una X. */
+  mobile?: boolean;
   /** Hex. Color dominante de la captura: se pinta detrás mientras la imagen carga. */
   tint: string;
 };
@@ -62,6 +64,7 @@ export const PROJECTS: Project[] = [
     taglineEs: "Un duelo de tanques voxel con estética retro de DS: mientras te mueves eres invisible y al pararte a disparar te delatas. Campaña de ocho mundos con jefe, supervivencia y duelo a dos.",
     screenshot: "/images/projects/tanques.webp",
     video: "/videos/projects/tanques",
+    mobile: true,
     tint: "#3A3868",
   },
   {
@@ -71,6 +74,7 @@ export const PROJECTS: Project[] = [
     taglineEs: "Un duelo de cartas en pixel art: enfrenta cartas de póker contra doce jefes, cada uno con su mazo y sellos que cambian las reglas, camino del Castillo.",
     screenshot: "/images/projects/magic-poker.webp",
     video: "/videos/projects/magic-poker",
+    mobile: true,
     tint: "#272622",
   },
   {
@@ -80,6 +84,7 @@ export const PROJECTS: Project[] = [
     taglineEs: "El juego de cartas en una mesa digital: golf con cartas, búnkeres, portales y JAQUE, contra bots o con amigos en el mismo móvil, con reto diario y creador de niveles.",
     screenshot: "/images/projects/chaotic-golf.webp",
     video: "/videos/projects/chaotic-golf",
+    mobile: true,
     tint: "#3E6B45",
   },
   {
@@ -98,6 +103,7 @@ export const PROJECTS: Project[] = [
     taglineEs: "Cada cara duplica tu puntuación y cada cruz la borra: guarda la racha a tiempo, busca el canto (1 entre 50.000) y escala en la clasificación mundial, en solitario o en salas con amigos.",
     screenshot: "/images/projects/coinfliip.webp",
     video: "/videos/projects/coinfliip",
+    mobile: true,
     tint: "#D9E894",
   },
 ];
