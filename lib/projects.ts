@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Coinfliip",
-    href: "https://www.coinfliip.com/",
+    href: "https://neobrutalist-flip.vercel.app/",
     tagline: "Every head doubles your score and tails wipes it: bank your streak in time, hunt the 1 in 50,000 edge and climb the global leaderboard, solo or in rooms with friends.",
     taglineEs: "Cada cara duplica tu puntuación y cada cruz la borra: guarda la racha a tiempo, busca el canto (1 entre 50.000) y escala en la clasificación mundial, en solitario o en salas con amigos.",
     screenshot: "/images/projects/coinfliip.webp",
