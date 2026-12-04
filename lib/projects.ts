@@ -40,6 +40,15 @@ export const FEATURED: Project = {
 /** Juegos, en el orden de la página (y de su numeración). */
 export const PROJECTS: Project[] = [
   {
+    name: "Drift Flip",
+    href: "https://drift-flip.vercel.app/",
+    tagline: "A voxel car that drifts like a skateboard does tricks: pull the handbrake through the corners, let go after a long slide for a turbo, barrel roll off the ramps and knock down the cones on a pixelated city lot.",
+    taglineEs: "Un coche voxel que derrapa como quien hace trucos en monopatín: echa el freno de mano en las curvas, suéltalo tras un derrape largo para ganar turbo, salta de las rampas con barrel roll y tira los conos en una explanada pixelada.",
+    screenshot: "/images/projects/drift-flip.webp",
+    video: "/videos/projects/drift-flip",
+    tint: "#B9BAC0",
+  },
+  {
     name: "Imperium",
     href: "https://imperium-lake.vercel.app/",
     tagline: "A real-time strategy battle in pixel art: recruit from your barracks, take gold villages, fortified towns and horse archer camps, lead a hero with up to 50 troops and destroy the rival fortress across the river. Six civilisations, eleven maps.",
