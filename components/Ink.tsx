@@ -319,8 +319,8 @@ export function Wizard({
     const popped = animate && (kind === K || kind === WP);
     const drawn = animate && !popped;
     const filled = animate && (kind === KK || kind === G);
-    const fill = kind === W ? "#FFFFFF" : kind === G ? CAT_GREY : kind === K || kind === KK ? "currentColor" : kind === WP ? "#FFFFFF" : "none";
-    const stroke = kind === K || kind === WP ? "none" : kind === WS ? "#FFFFFF" : "currentColor";
+    const fill = kind === W ? "#EAE9E7" : kind === G ? CAT_GREY : kind === K || kind === KK ? "currentColor" : kind === WP ? "#EAE9E7" : "none";
+    const stroke = kind === K || kind === WP ? "none" : kind === WS ? "#EAE9E7" : "currentColor";
     return (
       <path
         key={key}

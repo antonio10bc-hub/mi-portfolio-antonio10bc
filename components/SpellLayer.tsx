@@ -165,7 +165,7 @@ export default function SpellLayer({ pendingRef }: { pendingRef: React.RefObject
     // El trazo lleva debajo un borde de papel, como los hechizos: sin él, la tinta se
     // pierde sobre una foto oscura (en el minijuego se dibuja encima de la obra).
     const ink = (points: Point[], dx = 0) => {
-      trace(points, dx, "#FFFFFF", INK_WIDTH + 6);
+      trace(points, dx, "#EAE9E7", INK_WIDTH + 6);
       trace(points, dx, INK, INK_WIDTH);
     };
     const trace = (points: Point[], dx: number, color: string, width: number) => {
@@ -286,7 +286,7 @@ export default function SpellLayer({ pendingRef }: { pendingRef: React.RefObject
             className="hand-display"
             style={{ fontSize: "min(56vw, 52vh)" }}
             fill="rgba(255, 255, 255, 0.18)"
-            stroke="#FFFFFF"
+            stroke="#EAE9E7"
             strokeOpacity={0.85}
             strokeWidth={8}
             strokeLinejoin="round"

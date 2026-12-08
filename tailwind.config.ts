@@ -13,10 +13,10 @@ const config: Config = {
       // Dirección de arte "Cuaderno de tinta": tinta negra sobre papel blanco, nada más.
       // El color solo entra con el contenido (fotos y capturas). Ver docs/art-direction.
       colors: {
-        paper: '#FFFFFF',   // Papel: fondo de todo, siempre plano
+        paper: '#EAE9E7',   // Papel: gris cálido claro, fondo de todo, siempre plano
         ink: '#141214',     // Tinta: texto, trazos y manchas
         mute: '#5F5A60',    // Lápiz: notas secundarias (6:1 sobre papel)
-        smudge: '#F1EFEC',  // Hueco de una imagen mientras carga, nada más
+        smudge: '#DCDAD6',  // Hueco de una imagen mientras carga, nada más
         alert: '#E0322A',   // Rojo: SOLO la X que cierra el minijuego (pedido expreso; la única excepción de color)
       },
       fontFamily: {
