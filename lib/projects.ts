@@ -42,11 +42,11 @@ export const PROJECTS: Project[] = [
   {
     name: "Drift Flip",
     href: "https://drift-flip.vercel.app/",
-    tagline: "A voxel car that drifts like a skateboard does tricks: pull the handbrake through the corners, let go after a long slide for a turbo, barrel roll off the ramps and knock down the cones on a pixelated city lot.",
-    taglineEs: "Un coche voxel que derrapa como quien hace trucos en monopatín: echa el freno de mano en las curvas, suéltalo tras un derrape largo para ganar turbo, salta de las rampas con barrel roll y tira los conos en una explanada pixelada.",
+    tagline: "A voxel car that drifts, grinds and flips like a skateboard. Pick a spot on a voxel globe: a city that is one big skatepark, or nine circuits around the world, from Tokyo Bay at night to Everest, raced over three laps against four rivals with wallrides, slipstream and shortcuts.",
+    taglineEs: "Un coche voxel que derrapa, grindea y hace trucos como un monopatín. Elige sitio en un globo de vóxeles: una ciudad que es un skatepark gigante o nueve circuitos por el mundo, de la bahía de Tokio de noche al Everest, a tres vueltas contra cuatro rivales con wallrides, rebufo y atajos.",
     screenshot: "/images/projects/drift-flip.webp",
     video: "/videos/projects/drift-flip",
-    tint: "#B9BAC0",
+    tint: "#2B2250",
   },
   {
     name: "Imperium",
