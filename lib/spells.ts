@@ -9,7 +9,7 @@
 import type { Element } from "@/lib/spellbook";
 
 export const INK = "#141214";
-const PAPER = "#FFFFFF";
+const PAPER = "#EAE9E7";
 
 export type Vec = { x: number; y: number };
 

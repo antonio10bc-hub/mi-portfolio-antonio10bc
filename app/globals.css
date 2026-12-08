@@ -5,7 +5,7 @@
 @layer base {
   :root {
     color-scheme: light;
-    background-color: #FFFFFF;
+    background-color: #EAE9E7;
     color: #141214;
   }
 
@@ -18,7 +18,7 @@
   }
 
   body {
-    background-color: #FFFFFF;
+    background-color: #EAE9E7;
     color: #141214;
     text-rendering: optimizeLegibility;
     /* Cuerpo de texto a mano: informal al máximo y con un poco de rebote. */
@@ -27,7 +27,7 @@
 
   ::selection {
     background-color: #141214;
-    color: #FFFFFF;
+    color: #EAE9E7;
   }
 
   /* Un toque no espera al doble toque para hacer zoom. */
