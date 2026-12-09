@@ -40,6 +40,16 @@ export const FEATURED: Project = {
 /** Juegos, en el orden de la página (y de su numeración). */
 export const PROJECTS: Project[] = [
   {
+    name: "El Caballero",
+    href: "https://el-caballero.vercel.app/",
+    tagline: "A board game played on several phones laid in a circle on a table, which together make one board: the horse jumps from screen to screen. Draw tiles from the bag, give them out, roll the die and hope it does not land on your bombs. The last one with lives wins.",
+    taglineEs: "Un juego de mesa que se juega con varios móviles en círculo sobre la mesa, que juntos forman un solo tablero: el caballo salta de pantalla en pantalla. Saca fichas de la bolsa, repártelas, tira el dado y reza para que no caiga en tus bombas. Gana el último que quede con vidas.",
+    screenshot: "/images/projects/el-caballero.webp",
+    video: "/videos/projects/el-caballero",
+    mobile: true,
+    tint: "#17120E",
+  },
+  {
     name: "Drift Flip",
     href: "https://drift-flip.vercel.app/",
     tagline: "A voxel car that drifts, grinds and flips like a skateboard. Pick a spot on a voxel globe: a city that is one big skatepark, or nine circuits around the world, from Tokyo Bay at night to Everest, raced over three laps against four rivals with wallrides, slipstream and shortcuts.",
