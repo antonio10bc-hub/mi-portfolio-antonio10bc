@@ -40,6 +40,16 @@ export const FEATURED: Project = {
 /** Juegos, en el orden de la página (y de su numeración). */
 export const PROJECTS: Project[] = [
   {
+    name: "Ha habido un asesinato",
+    href: "https://ha-habido-un-asesinato.vercel.app/",
+    tagline: "A murder mystery for the table, one phone each: everyone gets a secret envelope with a character, a weapon and a room, and one of you is the killer. Roll the mansion die to spy on a card, trade in secret, call a silent witness or cut the lights, then name the killer, the weapon and the room.",
+    taglineEs: "Un misterio de asesinato para jugar en la mesa, un móvil cada uno: todos reciben un sobre secreto con personaje, arma y lugar, y uno de vosotros es el asesino. Tira el dado de la mansión para espiar una carta, cambiar cartas en secreto, llamar a un testigo silencioso o apagar las luces, y luego acusa al asesino, el arma y el lugar.",
+    screenshot: "/images/projects/ha-habido-un-asesinato.webp",
+    video: "/videos/projects/ha-habido-un-asesinato",
+    mobile: true,
+    tint: "#EDE3D0",
+  },
+  {
     name: "El Caballero",
     href: "https://el-caballero.vercel.app/",
     tagline: "A board game played on several phones laid in a circle on a table, which together make one board: the horse jumps from screen to screen. Draw tiles from the bag, give them out, roll the die and hope it does not land on your bombs. The last one with lives wins.",
