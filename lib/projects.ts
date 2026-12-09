@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
     screenshot: "/images/projects/el-caballero.webp",
     video: "/videos/projects/el-caballero",
     mobile: true,
-    tint: "#17120E",
+    tint: "#FAF2E2",
   },
   {
     name: "Drift Flip",
