@@ -51,19 +51,28 @@ function haloStroke(ctx: CanvasRenderingContext2D) {
   ctx.stroke();
 }
 
+/**
+ * Añade una cruz al trazado actual, sin cerrar ni pintar: así muchas cruces con la
+ * misma tinta salen en un solo `stroke` (una ráfaga de luz son más de cien).
+ */
+function crossPath(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, rot: number) {
+  const c = Math.cos(rot);
+  const n = Math.sin(rot);
+  // Los mismos dos palos de siempre, girados a mano en vez de con save/rotate/restore.
+  const line = (ax: number, ay: number, bx: number, by: number) => {
+    ctx.moveTo(x + ax * c - ay * n, y + ax * n + ay * c);
+    ctx.lineTo(x + bx * c - by * n, y + bx * n + by * c);
+  };
+  line(-s, s * 0.06, s, -s * 0.06);
+  line(-s * 0.05, -s, s * 0.05, s);
+}
+
 /** La cruz de la túnica: la estrella y la chispa de todo el sitio. */
 export function cross(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, rot: number, w: number) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
   ctx.beginPath();
-  ctx.moveTo(-s, s * 0.06);
-  ctx.lineTo(s, -s * 0.06);
-  ctx.moveTo(-s * 0.05, -s);
-  ctx.lineTo(s * 0.05, s);
+  crossPath(ctx, x, y, s, rot);
   ctx.lineWidth = w;
   haloStroke(ctx);
-  ctx.restore();
 }
 
 /** Llama de dibujo animado: gota invertida con contorno y lengua interior maciza. */
@@ -98,28 +107,23 @@ function drop(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, an
   ctx.restore();
 }
 
-function snowflake(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, rot: number) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.beginPath();
+/** Copo de nieve añadido al trazado actual (todos los copos van en un solo `stroke`). */
+function snowflakePath(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, rot: number) {
   for (let k = 0; k < 6; k++) {
-    const a = (k * Math.PI) / 3;
+    const a = rot + (k * Math.PI) / 3;
     const cx = Math.cos(a);
     const cy = Math.sin(a);
-    ctx.moveTo(0, 0);
-    ctx.lineTo(cx * r, cy * r);
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + cx * r, y + cy * r);
     // ramitas en V a dos tercios del brazo
-    const bx = cx * r * 0.6;
-    const by = cy * r * 0.6;
+    const bx = x + cx * r * 0.6;
+    const by = y + cy * r * 0.6;
     for (const s of [-1, 1]) {
       const b = a + s * 0.7;
       ctx.moveTo(bx, by);
       ctx.lineTo(bx + Math.cos(b) * r * 0.32, by + Math.sin(b) * r * 0.32);
     }
   }
-  ctx.stroke();
-  ctx.restore();
 }
 
 /** Rayo por desplazamiento del punto medio: zigzag con algún brote. */
@@ -554,17 +558,20 @@ function lightning(area: Area, height: number): Effect {
         const k = (t - delay) / 1.2;
         if (k <= 0 || k > 1) return;
         pen(ctx, 3, 1 - k);
+        ctx.beginPath();
         for (let i = 0; i < 10; i++) {
           const a = (i / 10) * Math.PI * 2;
-          ctx.beginPath();
           ctx.moveTo(to.x + Math.cos(a) * 14, to.y + Math.sin(a) * 14);
           ctx.lineTo(to.x + Math.cos(a) * (30 + (i % 2) * 18), to.y + Math.sin(a) * (30 + (i % 2) * 18));
-          haloStroke(ctx);
         }
+        haloStroke(ctx);
+        ctx.beginPath();
         sparks.forEach((sp) => {
           const d = sp.v * ease(k);
-          cross(ctx, to.x + Math.cos(sp.a) * d, to.y + Math.sin(sp.a) * d, 6, sp.rot + k * 6, 2.4);
+          crossPath(ctx, to.x + Math.cos(sp.a) * d, to.y + Math.sin(sp.a) * d, 6, sp.rot + k * 6);
         });
+        ctx.lineWidth = 2.4;
+        haloStroke(ctx);
       });
       ctx.globalAlpha = 1;
     },
@@ -646,10 +653,10 @@ function ice(area: Area): Effect {
         ctx.stroke();
         ctx.restore();
       });
-      flakes.forEach((f) => {
-        pen(ctx, 2.2, swell(t / 2.4));
-        snowflake(ctx, f.x, f.y, f.r, f.rot);
-      });
+      pen(ctx, 2.2, swell(t / 2.4));
+      ctx.beginPath();
+      flakes.forEach((f) => snowflakePath(ctx, f.x, f.y, f.r, f.rot));
+      ctx.stroke();
       ctx.globalAlpha = 1;
     },
   };
@@ -685,16 +692,16 @@ function light(area: Area): Effect {
       const k = t / 2.6;
       // rayos que giran despacio
       pen(ctx, 3.2, swell(k));
+      ctx.beginPath();
       for (let i = 0; i < 16; i++) {
         const a = (i / 16) * Math.PI * 2 + t * 0.6;
         const r0 = 40 * g + Math.sin(t * 8 + i) * 6;
         // Los rayos llegan hasta el borde de la zona.
         const r1 = r0 + Math.max(0, toEdge(area, a) - r0) * (i % 2 ? 0.6 : 1) * ease(t / 0.5);
-        ctx.beginPath();
         ctx.moveTo(at.x + Math.cos(a) * r0, at.y + Math.sin(a) * r0);
         ctx.lineTo(at.x + Math.cos(a) * r1, at.y + Math.sin(a) * r1);
-        haloStroke(ctx);
       }
+      haloStroke(ctx);
       // el sol a mano
       ctx.beginPath();
       ctx.arc(at.x, at.y, 28 * g * ease(t / 0.35), 0, Math.PI * 2);
@@ -707,10 +714,10 @@ function light(area: Area): Effect {
       ctx.beginPath();
       ctx.arc(at.x, at.y, 40 + ring * Math.max(300, Math.hypot(area.w, area.h) * 0.6), 0, Math.PI * 2);
       haloStroke(ctx);
-      burst.forEach((b) => {
-        pen(ctx, 2.8, 1 - k);
-        cross(ctx, b.x, b.y, b.s, b.rot, 2.8);
-      });
+      pen(ctx, 2.8, 1 - k);
+      ctx.beginPath();
+      burst.forEach((b) => crossPath(ctx, b.x, b.y, b.s, b.rot));
+      haloStroke(ctx);
       ctx.globalAlpha = 1;
     },
   };
@@ -753,41 +760,6 @@ export function puff(at: Vec): Effect {
         ctx.beginPath();
         ctx.arc(at.x + Math.cos(c.a) * d, at.y + Math.sin(c.a) * d * 0.7 - k * 30, c.r * (1 + k), 0, Math.PI * 2);
         ctx.stroke();
-      });
-      ctx.globalAlpha = 1;
-    },
-  };
-}
-
-/** Celebración final: cruces que llueven sin parar hasta que se cierra. */
-export function confetti(width: number): Effect & { stop(): void } {
-  let running = true;
-  const bits: { x: number; y: number; vy: number; rot: number; spin: number; s: number; sway: number }[] = [];
-  let spawn = 0;
-  let t = 0;
-  return {
-    stop() {
-      running = false;
-    },
-    update(dt) {
-      t += dt;
-      spawn += dt;
-      while (running && spawn > 0.05) {
-        spawn -= 0.05;
-        bits.push({ x: rand(0, width), y: -20, vy: rand(80, 200), rot: rand(0, 3), spin: rand(-4, 4), s: rand(5, 12), sway: rand(0, 6) });
-      }
-      bits.forEach((b) => {
-        b.y += b.vy * dt;
-        b.x += Math.sin(t * 2 + b.sway) * 30 * dt;
-        b.rot += b.spin * dt;
-      });
-      for (let i = bits.length - 1; i >= 0; i--) if (bits[i].y > 4000) bits.splice(i, 1);
-      return running || bits.length > 0;
-    },
-    draw(ctx) {
-      bits.forEach((b) => {
-        pen(ctx, 2.6);
-        cross(ctx, b.x, b.y, b.s, b.rot, 2.6);
       });
       ctx.globalAlpha = 1;
     },
@@ -914,11 +886,24 @@ function glassCat(ctx: CanvasRenderingContext2D, c: GlassCat, squash: number, al
   ctx.restore();
 }
 
+/** Lo que tarda un gato en pegarse al cristal; después ya está quieto. */
+const LAND = 0.22;
+/** Cada cuánto, como mucho, se rehace la capa de gatos quietos mientras hacen pluf. */
+const REBAKE = 0.06;
+
 /**
  * Lluvia de gatos (el premio del minijuego): gatos que se pegan contra el cristal
  * por dentro de la pantalla, uno tras otro, hasta taparla entera; aguantan un
  * momento y hacen pluf, cada uno en su nube de humo. `onDone` se llama cuando ya
  * no queda ninguno.
+ *
+ * Son un centenar de gatos de unos cuarenta trazos cada uno: dibujarlos todos en
+ * cada fotograma tiraba un móvil a 30 fps. Los que ya están pegados van a una capa
+ * aparte (`layer`) en cuanto se quedan quietos, en su orden de llegada: cada
+ * fotograma es un único volcado de esa capa más los pocos gatos que están llegando
+ * o haciendo pluf. Mientras hacen pluf la capa se rehace, como mucho cada `REBAKE`
+ * segundos, sin los que se fueron. (Estampar sprites girados con drawImage se probó:
+ * con GPU iba bien, pero sin ella cada gato costaba el triple que dibujarlo.)
  */
 export function catFlood(width: number, height: number, onDone: () => void): Effect {
   // Rejilla al tresbolillo con solape: ningún hueco de la web a la vista.
@@ -953,6 +938,43 @@ export function catFlood(width: number, height: number, onDone: () => void): Eff
   const END = HOLD + POP + 0.7;
   let t = 0;
   let done = false;
+
+  /** Pinta el gato: `s`, su tamaño extra; `squash`, lo pegado que está al cristal. */
+  const stamp = (ctx: CanvasRenderingContext2D, c: GlassCat, s: number, squash: number, alpha: number) => {
+    if (s === 1) return glassCat(ctx, c, squash, alpha);
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.scale(s, s);
+    ctx.translate(-c.x, -c.y);
+    glassCat(ctx, c, squash, alpha);
+    ctx.restore();
+  };
+
+  // La capa de los gatos quietos, a la resolución del canvas principal.
+  let layer: HTMLCanvasElement | null = null;
+  let layerCtx: CanvasRenderingContext2D | null = null;
+  /** `cats[0..baked)` ya se han quedado quietos; los que no han hecho pluf están en la capa. */
+  let baked = 0;
+  /** Cuántos de `order` han empezado su pluf, y cuántos lo habían empezado al rehacer la capa. */
+  let popped = 0;
+  let poppedInLayer = 0;
+  let bakedAt = -Infinity;
+  const bake = (ctx: CanvasRenderingContext2D, scale: number) => {
+    if (!layer) {
+      layer = document.createElement("canvas");
+      layerCtx = layer.getContext("2d");
+    }
+    if (!layerCtx) return;
+    if (layer.width !== ctx.canvas.width || layer.height !== ctx.canvas.height) {
+      layer.width = ctx.canvas.width;
+      layer.height = ctx.canvas.height;
+    } else layerCtx.clearRect(0, 0, layer.width, layer.height);
+    layerCtx.setTransform(scale, 0, 0, scale, 0, 0);
+    for (let i = 0; i < baked; i++) if (t < cats[i].pop) stamp(layerCtx, cats[i], 1, 1, 1);
+    poppedInLayer = popped;
+    bakedAt = t;
+  };
+
   return {
     get shake() {
       // Un golpecito cada vez que llega uno, mientras se llena.
@@ -962,42 +984,53 @@ export function catFlood(width: number, height: number, onDone: () => void): Eff
       t += dt;
       if (t >= END && !done) {
         done = true;
+        if (layer) layer.width = layer.height = 0;
         onDone();
       }
       return t < END;
     },
     draw(ctx) {
-      for (const c of cats) {
+      const scale = ctx.getTransform().a;
+      let landed = baked;
+      while (landed < cats.length && t - cats[landed].arrive >= LAND) landed++;
+      while (popped < order.length && t >= order[popped].pop) popped++;
+      const resized = !layer || layer.width !== ctx.canvas.width || layer.height !== ctx.canvas.height;
+      if (resized || (popped > poppedInLayer && t - bakedAt >= REBAKE)) {
+        baked = landed;
+        bake(ctx, scale);
+      } else if (layerCtx) {
+        // Los que se acaban de quedar quietos se pegan encima de los anteriores.
+        for (; baked < landed; baked++) if (t < cats[baked].pop) stamp(layerCtx, cats[baked], 1, 1, 1);
+      }
+      ctx.globalAlpha = 1;
+      if (layer) ctx.drawImage(layer, 0, 0, ctx.canvas.width / scale, ctx.canvas.height / scale);
+
+      for (let i = 0; i < cats.length; i++) {
+        const c = cats[i];
         const since = t - c.arrive;
-        if (since < 0) continue;
+        if (since < 0) break; // llegan en orden: los siguientes tampoco han llegado
         if (t < c.pop) {
+          if (i < baked) continue; // quieto, ya en la capa
           // Golpe contra el cristal: llega algo más grande y se queda pegado.
-          const k = Math.min(1, since / 0.22);
-          const s = k < 1 ? 1.35 - 0.35 * ease(k) : 1;
-          ctx.save();
-          ctx.translate(c.x, c.y);
-          ctx.scale(s, s);
-          ctx.translate(-c.x, -c.y);
-          glassCat(ctx, c, ease(k), Math.min(1, since / 0.08));
-          ctx.restore();
+          const k = Math.min(1, since / LAND);
+          stamp(ctx, c, k < 1 ? 1.35 - 0.35 * ease(k) : 1, ease(k), Math.min(1, since / 0.08));
         } else {
           // Pluf: se hincha, se desvanece y deja un poco de humo y alguna cruz.
           const k = (t - c.pop) / 0.45;
           if (k >= 1) continue;
-          ctx.save();
-          ctx.translate(c.x, c.y);
-          ctx.scale(1 + 0.25 * k, 1 + 0.25 * k);
-          ctx.translate(-c.x, -c.y);
-          glassCat(ctx, c, 1, 1 - ease(k));
-          ctx.restore();
+          stamp(ctx, c, 1 + 0.25 * k, 1, 1 - ease(k));
           pen(ctx, 3, 1 - k);
+          ctx.beginPath();
           for (let n = 0; n < 5; n++) {
             const a = (n / 5) * Math.PI * 2 + c.rot;
             const d = c.r * (0.4 + 0.6 * ease(k));
-            ctx.beginPath();
-            ctx.arc(c.x + Math.cos(a) * d, c.y + Math.sin(a) * d * 0.8, c.r * 0.16 * (1 + k), 0, Math.PI * 2);
-            ctx.stroke();
+            const cr = c.r * 0.16 * (1 + k);
+            const px = c.x + Math.cos(a) * d;
+            const py = c.y + Math.sin(a) * d * 0.8;
+            ctx.moveTo(px + cr, py);
+            ctx.arc(px, py, cr, 0, Math.PI * 2);
           }
+          ctx.stroke();
           cross(ctx, c.x, c.y - c.r * (0.5 + k), c.r * 0.12, k * 3, 3);
           ctx.globalAlpha = 1;
         }

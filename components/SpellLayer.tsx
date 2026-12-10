@@ -24,6 +24,14 @@ import { areaAround, catFlood, INK, projectile, puff, spell, type Effect, type V
 /** Pausa tras el último trazo antes de leer la letra: deja dibujar la barra de la "t" o el punto de la "i". */
 const READ_DELAY = 650;
 const MAX_DPR = 2;
+/**
+ * Resolución adaptativa. Lo caro del canvas no es el JavaScript sino volcar una capa
+ * a pantalla completa en cada fotograma, y eso crece con los píxeles. Si mientras se
+ * pinta los fotogramas tardan bastante más que en reposo, la densidad baja un escalón
+ * (2, 1.5, 1). Se guarda para toda la visita: la capa se retira y se vuelve a montar.
+ */
+const DPR_STEPS = [2, 1.5, 1];
+let dprCap = MAX_DPR;
 /** Fallos seguidos en la misma letra tras los que vale cualquier trazo que no sea un toque. */
 const MERCY_AFTER = 2;
 /** Grosor del trazo de las letras: el de un rotulador, a juego con la tinta de los dibujos. */
@@ -153,8 +161,18 @@ export default function SpellLayer({ pendingRef }: { pendingRef: React.RefObject
     if (!ctx) return;
     let raf = 0;
     let last = performance.now();
+    /** El último fotograma dejó el canvas vacío. */
+    let blank = false;
+    // Duración media del fotograma en reposo (la del dispositivo: 60, 120, o 30 Hz en
+    // ahorro de energía) y pintando; y cuántos fotogramas pintados desde el último ajuste.
+    let idleMs = 1000 / 60;
+    let drawMs = 1000 / 60;
+    let drawn = 0;
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      blank = false;
+      drawn = 0;
+      drawMs = idleMs;
+      const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
       canvas.width = window.innerWidth * dpr;
       canvas.height = window.innerHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -187,15 +205,40 @@ export default function SpellLayer({ pendingRef }: { pendingRef: React.RefObject
     };
 
     const frame = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 1 / 20);
+      const gap = now - last;
+      const dt = Math.min(gap / 1000, 1 / 20);
       last = now;
       effects.current = [...effects.current.filter((e) => e.update(dt)), ...queued.current.splice(0)];
       fading.current = fading.current.filter((f) => (f.life -= dt * 2.2) > 0);
+      // Sin nada que pintar (esperando la siguiente letra, o la cola de 4 s antes de
+      // retirarse) el canvas ya está limpio: no se borra ni se vuelve a componer.
+      const empty = !effects.current.length && !fading.current.length && !strokes.current.length;
+      // Un hueco largo es la pestaña en segundo plano, no lentitud: no cuenta.
+      if (gap < 100) {
+        if (blank) idleMs += (gap - idleMs) * 0.1;
+        else {
+          drawMs += (gap - drawMs) * 0.1;
+          drawn += 1;
+        }
+      }
+      if (drawn > 30 && drawMs > Math.max(20, idleMs * 1.3)) {
+        const lower = DPR_STEPS.find((d) => d < Math.min(window.devicePixelRatio || 1, dprCap));
+        if (lower) {
+          dprCap = lower;
+          resize();
+        } else drawn = 0;
+      }
+      if (empty && blank) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      blank = empty;
       const shake = Math.max(0, ...effects.current.map((e) => e.shake ?? 0));
 
       ctx.save();
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      if (shake > 0) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+      // En píxeles enteros: así lo que se vuelca ya pintado (la capa de gatos) no se remuestrea.
+      if (shake > 0) ctx.translate(Math.round((Math.random() - 0.5) * shake), Math.round((Math.random() - 0.5) * shake));
       fading.current.forEach((f) => {
         ctx.globalAlpha = f.life;
         ink(f.points, f.shake ? Math.sin(f.life * 40) * 8 * f.life : 0);

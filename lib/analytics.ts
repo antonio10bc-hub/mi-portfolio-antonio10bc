@@ -40,6 +40,10 @@ export const initAnalytics = () => {
         capture_pageview: "history_change",
         capture_pageleave: true,
         disable_session_recording: true,
+        // Ni encuestas ni clics muertos: no se usan, y cada uno era un script más
+        // (36 KB y 9 KB) descargado y ejecutado en cada visita.
+        disable_surveys: true,
+        capture_dead_clicks: false,
         person_profiles: "identified_only",
       });
       posthog.register({ app: "portfolio" });
