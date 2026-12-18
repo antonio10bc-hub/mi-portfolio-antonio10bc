@@ -42,8 +42,8 @@ export const PROJECTS: Project[] = [
   {
     name: "Ha habido un asesinato",
     href: "https://ha-habido-un-asesinato.vercel.app/",
-    tagline: "A murder mystery for the table, one phone each: everyone gets a secret envelope with a character, a weapon and a room, and one of you is the killer. Roll the mansion die to spy on a card, trade in secret, call a silent witness or cut the lights, then name the killer, the weapon and the room.",
-    taglineEs: "Un misterio de asesinato para jugar en la mesa, un móvil cada uno: todos reciben un sobre secreto con personaje, arma y lugar, y uno de vosotros es el asesino. Tira el dado de la mansión para espiar una carta, cambiar cartas en secreto, llamar a un testigo silencioso o apagar las luces, y luego acusa al asesino, el arma y el lugar.",
+    tagline: "A murder mystery for the table, one phone each: everyone gets a secret envelope with a character, a weapon and a room, and one of you is the killer. Roll the mansion die to spy on a card, trade in secret, make everyone declare at once, point the finger or cut the lights, and from the second round a prosecutor accuses and the table votes someone out.",
+    taglineEs: "Un misterio de asesinato para jugar en la mesa, un móvil cada uno: todos reciben un sobre secreto con personaje, arma y lugar, y uno de vosotros es el asesino. Tira el dado de la mansión para espiar una carta, cambiar cartas en secreto, hacer que todos declaren a la vez, señalar al culpable o apagar las luces, y desde la segunda ronda el fiscal acusa y la mesa vota a quién expulsar.",
     screenshot: "/images/projects/ha-habido-un-asesinato.webp",
     video: "/videos/projects/ha-habido-un-asesinato",
     mobile: true,
