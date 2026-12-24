@@ -22,6 +22,7 @@ const en = {
   sayHi: "say hi",
   photoKind: "photo",
   gameKind: "game",
+  hubKind: "party games",
   spellsLabel: "Spells",
   elementNames: {
     fire: "Fire",
@@ -44,6 +45,7 @@ const en = {
   gamesTitle: "Games",
   gamesIntro: "Small games, built end to end and shipped. Each one runs in the browser, no install needed.",
   game: "Game",
+  hub: "Party game hub",
   play: "play",
   computer: "Computer",
   mobile: "Mobile",
@@ -110,6 +112,7 @@ const es: Dict = {
   sayHi: "saluda",
   photoKind: "foto",
   gameKind: "juego",
+  hubKind: "party games",
   spellsLabel: "Hechizos",
   elementNames: {
     fire: "Fuego",
@@ -131,6 +134,7 @@ const es: Dict = {
   gamesTitle: "Juegos",
   gamesIntro: "Juegos pequeños, hechos de principio a fin y publicados. Todos funcionan en el navegador, sin instalar nada.",
   game: "Juego",
+  hub: "Hub de party games",
   play: "jugar",
   computer: "Ordenador",
   mobile: "Móvil",

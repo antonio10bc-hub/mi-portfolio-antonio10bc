@@ -63,7 +63,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   // Una foto, un juego, una foto... Los juegos llevan a su entrada en /projects.
   const photos: Work[] = FEATURED_PHOTOS.map((i) => ({ kind: "photo", src: PHOTOS[i].src, title: PHOTOS[i].title, href: "/photography" }));
-  const games: Work[] = PROJECTS.map((p, i) => ({ kind: "game", src: p.screenshot, title: p.name, href: `/projects#game-${i + 1}`, unoptimized: true }));
+  const games: Work[] = PROJECTS.map((p, i) => ({ kind: "game", src: p.screenshot, title: p.name, label: p.hub ? t.hubKind : undefined, href: `/projects#game-${i + 1}`, unoptimized: true }));
   const works = photos.flatMap((photo, i) => (games[i] ? [photo, games[i]] : [photo]));
 
   return (
