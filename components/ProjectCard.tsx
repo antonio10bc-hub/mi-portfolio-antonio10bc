@@ -44,7 +44,7 @@ export default function ProjectCard({
         <InkBlob seed={`blob-${project.name}`} className="h-10 w-10 text-ink md:h-11 md:w-11">
           <span className="text-sm font-extrabold text-paper md:text-base">{number}</span>
         </InkBlob>
-        <span className="note">{t.game}</span>
+        <span className="note">{project.hub ? t.hub : t.game}</span>
         {/* Dónde se juega: en el ordenador todos; en el móvil, tick o X. */}
         <span className="ml-auto flex items-center gap-2" role="img" aria-label={t.playsOn(true, !!project.mobile)}>
           <span title={t.computer}><DeviceMark device="laptop" ok className="h-8 w-8 md:h-9 md:w-9" /></span>

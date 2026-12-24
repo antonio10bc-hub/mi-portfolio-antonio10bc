@@ -29,7 +29,8 @@ export default async function ProjectsPage({ params }: { params: Promise<{ lang:
       "@type": "ListItem",
       position: index + 1,
       item: {
-        "@type": "VideoGame",
+        // Un hub no es un juego: se declara como aplicación web.
+        "@type": project.hub ? "WebApplication" : "VideoGame",
         name: project.name,
         url: project.href,
         description: lang === "es" ? project.taglineEs : project.tagline,

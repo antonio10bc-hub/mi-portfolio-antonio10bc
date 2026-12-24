@@ -11,6 +11,8 @@ export type Work = {
   src: string;
   title: string;
   href: string;
+  /** Lo que se escribe entre paréntesis si no es una foto o un juego a secas (el hub). */
+  label?: string;
   /** Las capturas de juegos ya son WebP de 1280px: se sirven tal cual. */
   unoptimized?: boolean;
 };
@@ -75,7 +77,7 @@ export default function FloatingWork({
       </Link>
       <figcaption key={`c-${index}`} className="mt-3 flex shrink-0 animate-fade-in items-baseline justify-center gap-2">
         <span className="hand-display text-[clamp(1.25rem,2vw,1.6rem)]">{work.title.toLowerCase()}</span>
-        <span className="note">({work.kind === "photo" ? labels.photo : labels.game})</span>
+        <span className="note">({work.label ?? (work.kind === "photo" ? labels.photo : labels.game)})</span>
       </figcaption>
     </figure>
   );

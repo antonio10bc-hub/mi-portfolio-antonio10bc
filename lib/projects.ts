@@ -18,6 +18,8 @@ export type Project = {
   video?: string;
   /** Se puede jugar en el móvil (en el ordenador se juegan todos). Sale en la ficha con un tick o una X. */
   mobile?: boolean;
+  /** No es un juego suelto sino una web que reúne varios: la ficha y la home lo dicen. */
+  hub?: boolean;
   /** Hex. Color dominante de la captura: se pinta detrás mientras la imagen carga. */
   tint: string;
 };
@@ -40,24 +42,15 @@ export const FEATURED: Project = {
 /** Juegos, en el orden de la página (y de su numeración). */
 export const PROJECTS: Project[] = [
   {
-    name: "Ha habido un asesinato",
-    href: "https://ha-habido-un-asesinato.vercel.app/",
-    tagline: "A murder mystery for the table, one phone each: everyone gets a secret envelope with a character, a weapon and a room, and one of you is the killer. Roll the mansion die to spy on a card, trade in secret, make everyone declare at once, point the finger or cut the lights, and from the second round a prosecutor accuses and the table votes someone out.",
-    taglineEs: "Un misterio de asesinato para jugar en la mesa, un móvil cada uno: todos reciben un sobre secreto con personaje, arma y lugar, y uno de vosotros es el asesino. Tira el dado de la mansión para espiar una carta, cambiar cartas en secreto, hacer que todos declaren a la vez, señalar al culpable o apagar las luces, y desde la segunda ronda el fiscal acusa y la mesa vota a quién expulsar.",
-    screenshot: "/images/projects/ha-habido-un-asesinato.webp",
-    video: "/videos/projects/ha-habido-un-asesinato",
+    name: "Sobremesa 10bc",
+    href: "https://sobremesa10bc.es/",
+    hub: true,
+    tagline: "Not one game but a hub of easy party games for a group in the same place, playing with their phones: fish and sabotage each other in Pique, make one board out of several phones in El Caballero, pass a phone around for dice poker in Cubilete or find the killer in Ha habido un asesinato. In Spanish, no install.",
+    taglineEs: "No es un juego, es un hub de party games fáciles para jugar varias personas en un mismo sitio, cada una con su móvil: pescad y fastidiaos en Pique, juntad los móviles en un solo tablero en El Caballero, pasaos uno para el póker de dados de Cubilete o descubrid al asesino en Ha habido un asesinato. Sin instalar nada.",
+    screenshot: "/images/projects/sobremesa10bc.webp",
+    video: "/videos/projects/sobremesa10bc",
     mobile: true,
-    tint: "#EDE3D0",
-  },
-  {
-    name: "El Caballero",
-    href: "https://el-caballero.vercel.app/",
-    tagline: "A board game played on several phones laid in a circle on a table, which together make one board: the horse jumps from screen to screen. Draw tiles from the bag, give them out, roll the die and hope it does not land on your bombs. The last one with lives wins.",
-    taglineEs: "Un juego de mesa que se juega con varios móviles en círculo sobre la mesa, que juntos forman un solo tablero: el caballo salta de pantalla en pantalla. Saca fichas de la bolsa, repártelas, tira el dado y reza para que no caiga en tus bombas. Gana el último que quede con vidas.",
-    screenshot: "/images/projects/el-caballero.webp",
-    video: "/videos/projects/el-caballero",
-    mobile: true,
-    tint: "#FAF2E2",
+    tint: "#FBF6EA",
   },
   {
     name: "Drift Flip",
